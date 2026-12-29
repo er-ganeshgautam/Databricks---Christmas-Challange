@@ -1,0 +1,21 @@
+Part 3 - Spark UI (run in Google Colab, Spark 4.2.1)
+
+1. How many jobs did step 7 trigger?
+   show(5) triggered 2 jobs: Job 53 and Job 54. Adaptive Query
+   Execution ran the shuffle write (Job 53) and the final result
+   (Job 54) as separate jobs.
+
+2. How many stages, and what is the boundary?
+   Job 54 has 2 stages: Stage 97 (skipped) and Stage 98 (completed).
+   The boundary is the shuffle caused by
+   groupBy("customer_id").agg(). Stage 97 was skipped because its
+   shuffle output had already been produced by Job 53.
+
+3. Tasks and shuffle read for one stage
+   Stage 98 has 1 task. It reads shuffle data (47.4 KiB).
+
+4. Tasks and partitions
+   Spark runs one task per partition in each stage. Stage 98 had
+   1 partition, so it ran 1 task, because Adaptive Query Execution
+   combined the small shuffle partitions. Stage 97 lists 2 tasks,
+   one for each of its 2 partitions.
